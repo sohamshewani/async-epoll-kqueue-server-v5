@@ -1,0 +1,17 @@
+import unittest
+
+from async_epoll_kqueue_server.src.main import MainApp
+
+class TestMainApp(unittest.TestCase):
+    def test_basic_startup(self):
+        app = MainApp()
+        app.run()
+        self.assertTrue(app.is_running())
+
+    def test_connection_pool(self):
+        app = MainApp()
+        app.run()
+        self.assertGreater(len(app.connection_pool), 0)
+
+if __name__ == '__main__':
+    unittest.main()
